@@ -2,7 +2,7 @@ import { Layout } from '../components/layout/Layout';
 import { CtaBand } from '../components/sections/CtaBand';
 import { DealGrid } from '../components/sections/DealGrid';
 import { FAQSection } from '../components/sections/FAQSection';
-import { Hero } from '../components/sections/Hero';
+import { StudioProductHero } from '../components/sections/StudioProductHero';
 import { PlanGrid } from '../components/sections/PlanGrid';
 import { StatsBand } from '../components/sections/StatsBand';
 import { Section } from '../components/ui/Section';
@@ -20,7 +20,7 @@ export function BlackFridayPage() {
   return (
     <Layout currentPath="black-friday.html">
       <div className="zh-bf-page">
-        <Hero data={blackFridayHero} />
+        <StudioProductHero data={blackFridayHero} currentPath="black-friday.html" />
 
         <Section
           id="deals"

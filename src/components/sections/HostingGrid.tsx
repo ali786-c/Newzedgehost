@@ -16,7 +16,7 @@ export function HostingGrid({ items }: { items: HostingType[] }) {
           <h3>{item.title}</h3>
           <p>{item.description}</p>
           <a className="zh-hosting-card__link" href={item.href}>
-            See More
+            Explore {item.title}
             <Icon name="arrow-right" size={16} />
           </a>
         </article>

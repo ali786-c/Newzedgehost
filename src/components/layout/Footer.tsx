@@ -10,8 +10,8 @@ export function Footer() {
         <div style={{ paddingTop: 'clamp(48px, 6vw, 72px)' }}>
           <div className="zh-footer__cta">
             <div>
-              <h2>Enjoy exclusive savings of up to 45% and a complimentary domain.</h2>
-              <p>Get started with fast, secure and locally supported hosting today.</p>
+              <h2>Find the right hosting plan for your next idea.</h2>
+              <p>Fast, secure hosting with straightforward renewals and local support.</p>
             </div>
             <Button href="index.html#plans" variant="on-dark" size="lg">
               Get Started
@@ -59,12 +59,13 @@ export function Footer() {
         <div className="zh-footer__payments" aria-label="Accepted payment methods">
           <span className="zh-footer__payments-label">We Accept</span>
           {payments.map((payment) => (
-            <img key={payment.src} src={payment.src} alt={payment.alt} width="70" height="24" />
+            <img key={payment.src} src={payment.src} alt={payment.alt} loading="lazy" width="70" height="24" />
           ))}
           <div className="zh-footer__ntn">
             <img
               src="/assets/img/fbr-logo.png"
               alt="Federal Board of Revenue (FBR) Pakistan"
+              loading="lazy"
               width="532"
               height="77"
             />

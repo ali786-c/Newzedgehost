@@ -17,45 +17,16 @@ export function Hero({ data }: { data: HeroData }) {
   const priceFrom = data.priceFrom;
   const priceRegular = data.priceRegular;
   const priceSuffix = suffix;
+  const displayTldPrice = (price: string) => {
+    const parsed = Number(price.replace(/[^0-9.]/g, ''));
+    return /^Rs\s/.test(price) && Number.isFinite(parsed) ? formatPrice(parsed, currency) : price;
+  };
 
   return (
     <section
       className={`zh-hero${isDark ? ' zh-hero--dark' : ''}${data.tldPills ? ' zh-hero--search-band' : ''}${data.campaign === 'blackfriday' ? ' zh-hero--blackfriday' : ''}`}
     >
       <Container>
-        {data.tldPills && (
-          <div className="zh-hero__search-band">
-            <div className="zh-hero__search-band-form">
-              <DomainSearch />
-            </div>
-            <ul className="zh-hero__tld-pills">
-              {data.tldPills.map((pill) => (
-                <li key={pill.tld}>
-                  <strong>{pill.tld}</strong>
-                  <span>
-                    {pill.promoPrice ? (
-                      <>
-                        {pill.promoPrice} <s>{pill.price}</s>
-                      </>
-                    ) : (
-                      pill.price
-                    )}
-                    <small>{pill.period}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {promoPill?.promoCode && (
-          <p className="zh-promo-strip">
-            <span>
-              Get {promoPill.tld} for <strong>{promoPill.promoPrice}</strong> (was{' '}
-              <s>{promoPill.price}</s>) when you use promo code{' '}
-              <PromoCodeCopy code={promoPill.promoCode} /> at checkout.
-            </span>
-          </p>
-        )}
         <div className="zh-hero__grid">
           <div>
             {data.eyebrow && <span className="zh-eyebrow">{data.eyebrow}</span>}
@@ -145,6 +116,40 @@ export function Hero({ data }: { data: HeroData }) {
             </div>
           </div>
         </div>
+        {data.tldPills && (
+          <div className="zh-hero__search-band">
+            <div className="zh-hero__search-band-form">
+              <p className="zh-hero__search-label">Find your perfect domain</p>
+              <DomainSearch />
+            </div>
+            <ul className="zh-hero__tld-pills">
+              {data.tldPills.map((pill) => (
+                <li key={pill.tld}>
+                  <strong>{pill.tld}</strong>
+                  <span>
+                    {pill.promoPrice ? (
+                      <>
+                        {displayTldPrice(pill.promoPrice)} <s>{displayTldPrice(pill.price)}</s>
+                      </>
+                    ) : (
+                      displayTldPrice(pill.price)
+                    )}
+                    <small>{pill.period}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {promoPill?.promoCode && (
+          <p className="zh-promo-strip">
+            <span>
+              Get {promoPill.tld} for <strong>{displayTldPrice(promoPill.promoPrice ?? promoPill.price)}</strong> (was{' '}
+              <s>{displayTldPrice(promoPill.price)}</s>) when you use promo code{' '}
+              <PromoCodeCopy code={promoPill.promoCode} /> at checkout.
+            </span>
+          </p>
+        )}
       </Container>
     </section>
   );

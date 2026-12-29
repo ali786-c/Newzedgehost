@@ -29,7 +29,7 @@ export const windowsSharedPage: ProductPageData = {
     ],
     primaryCta: { label: 'Get Started Now', href: contactHref },
     secondaryCta: { label: 'Talk to an Expert', href: contactHref },
-    image: { src: '/assets/img/hero-shared.webp', alt: 'Windows shared hosting in Pakistan' },
+    image: { src: '/assets/img/studio-shared-art.svg', alt: 'Windows shared hosting in Pakistan' },
     transparentImage: true,
     variant: 'dark',
   },
@@ -44,7 +44,7 @@ export const windowsSharedPage: ProductPageData = {
     {
       kind: 'split',
       data: performanceSection(
-        '/assets/img/split-infrastructure.webp',
+        '/assets/img/studio-infrastructure-art.svg',
         'Windows hosting infrastructure by ZedgeHost',
       ),
     },
@@ -104,7 +104,7 @@ export const windowsSharedPage: ProductPageData = {
           'Automated Weekly Backups',
         ],
         icon: 'shield',
-        image: { src: '/assets/img/split-security.webp', alt: 'Windows hosting security' },
+        image: { src: '/assets/img/studio-security-art.svg', alt: 'Windows hosting security' },
         reverse: true,
       },
     },

@@ -38,6 +38,14 @@ describe('comparison helpers', () => {
     expect(comparisonLabels(plans)).toEqual(['CPU Cores', 'RAM', 'SSD Storage']);
   });
 
+  it('combines singular and plural website labels in one comparison row', () => {
+    const single = plan({ specs: [{ value: '1', label: 'Website' }] });
+    const multi = plan({ specs: [{ value: '5', label: 'Websites' }] });
+    expect(comparisonLabels([single, multi])).toEqual(['Websites']);
+    expect(comparisonValue(single, 'Websites')).toBe('1');
+    expect(comparisonValue(multi, 'Websites')).toBe('5');
+  });
+
   it('returns a dash for a spec the plan does not list', () => {
     expect(comparisonValue(plans[0], 'SSD Storage')).toBe('—');
     expect(comparisonValue(plans[1], 'CPU Cores')).toBe('2 Cores');

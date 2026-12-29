@@ -39,7 +39,7 @@ export function SalePopup() {
           ×
         </button>
         <div className="zh-sale-popup__media">
-          <img src="/assets/img/hero-home-v3.webp" alt="" width={900} height={600} />
+          <img src="/assets/img/premium-home.svg" alt="" width={900} height={600} />
         </div>
         <div className="zh-sale-popup__badges">
           <span className="zh-sale-popup__badge">END YEAR SALE</span>

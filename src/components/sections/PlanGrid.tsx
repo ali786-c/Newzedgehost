@@ -6,11 +6,15 @@ import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 
 /** Cards quote the plan's own billing period: yearly plans show the yearly price, monthly plans the monthly price, one-time plans show no period. */
-function PlanCard({ plan }: { plan: Plan }) {
+function PlanCard({ plan, compact = false }: { plan: Plan; compact?: boolean }) {
   const { currency } = useCurrency();
   const amount = plan.price;
   const period =
     plan.billing === 'yearly' ? 'year' : plan.billing === 'monthly' ? 'month' : null;
+  const visibleSpecs = compact
+    ? plan.specs.filter((spec, idx) => idx < 5 || spec.highlight || spec.label === 'SSL Certificate')
+    : plan.specs;
+  const remainingSpecs = plan.specs.filter(spec => !visibleSpecs.includes(spec));
   const note = plan.note.replace('{price}', formatPrice(plan.price, currency));
 
   return (
@@ -50,7 +54,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       </div>
 
       <ul className="zh-plan__specs">
-        {plan.specs.map((spec) => (
+        {visibleSpecs.map((spec) => (
           <li
             key={`${spec.value}-${spec.label}`}
             className={
@@ -63,19 +67,20 @@ function PlanCard({ plan }: { plan: Plan }) {
           >
             <Icon name={spec.included === false ? 'close' : 'check'} size={15} />
             <span>
-              <strong>{spec.value}</strong> {spec.label}
+              <strong>{spec.value}</strong> {spec.label}{spec.label === '.com Domain' && spec.value === 'Free' ? ' (first year)' : ''}
             </span>
           </li>
         ))}
       </ul>
 
-      {plan.more.length > 0 && (
+      {(plan.more.length > 0 || remainingSpecs.length > 0) && (
         <details className="zh-plan__more">
           <summary>
             More Features
             <Icon name="chevron-down" size={15} />
           </summary>
           <ul>
+            {remainingSpecs.map(spec => <li key={spec.label}>{spec.value} {spec.label}</li>)}
             {plan.more.map((feature) => (
               <li key={feature}>{feature}</li>
             ))}
@@ -89,9 +94,10 @@ function PlanCard({ plan }: { plan: Plan }) {
 interface PlanGridProps {
   plans: Plan[];
   note?: string;
+  compact?: boolean;
 }
 
-export function PlanGrid({ plans, note }: PlanGridProps) {
+export function PlanGrid({ plans, note, compact }: PlanGridProps) {
   if (plans.length === 0) return null;
   const allYearly = plans.every((plan) => plan.billing === 'yearly');
   const allMonthly = plans.every((plan) => plan.billing === 'monthly');
@@ -118,7 +124,7 @@ export function PlanGrid({ plans, note }: PlanGridProps) {
         data-reveal-group
       >
         {plans.map((plan) => (
-          <PlanCard key={plan.name} plan={plan} />
+          <PlanCard key={plan.name} plan={plan} compact={compact} />
         ))}
       </div>
     </div>

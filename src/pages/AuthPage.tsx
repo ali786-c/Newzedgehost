@@ -9,6 +9,8 @@ export function AuthPage({ data }: { data: AuthPageData }) {
   return (
     <div className="zh-auth">
       <Container>
+        <div className="studio-auth-grid">
+        <aside className="studio-auth-visual"><span className="studio-kicker">Your ZedgeHost account</span><h2>Everything you build, in one place.</h2><img src="/assets/img/studio-hero.webp" alt="Connected glass sculpture" width="1200" height="800"/></aside>
         <div className={`zh-auth__card${data.columns === 2 ? ' zh-auth__card--wide' : ''}`}>
           <a className="zh-auth__logo" href="/index.html">
             <img src="/assets/img/logo.png" alt="Zedgehost Logo" width="160" height="54" />
@@ -69,7 +71,7 @@ export function AuthPage({ data }: { data: AuthPageData }) {
               {data.footer.text} <a href={data.footer.href}>{data.footer.label}</a>
             </p>
           </form>
-        </div>
+        </div></div>
       </Container>
     </div>
   );

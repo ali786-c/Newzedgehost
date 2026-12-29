@@ -6,7 +6,7 @@ import { CtaBand } from '../components/sections/CtaBand';
 import { FAQSection } from '../components/sections/FAQSection';
 import { FeatureGrid } from '../components/sections/FeatureGrid';
 import { GroupsSection } from '../components/sections/GroupsSection';
-import { Hero } from '../components/sections/Hero';
+import { StudioProductHero } from '../components/sections/StudioProductHero';
 import { PlanGrid } from '../components/sections/PlanGrid';
 import { ProseSection } from '../components/sections/ProseSection';
 import { SpecsSection } from '../components/sections/SpecsSection';
@@ -22,11 +22,12 @@ import { Section } from '../components/ui/Section';
 export function ProductPage({ data, currentPath }: { data: ProductPageData; currentPath: string }) {
   return (
     <Layout currentPath={currentPath}>
-      <Hero data={data.hero} />
+      <StudioProductHero data={data.hero} currentPath={currentPath} />
 
       {data.plans && (
         <Section
           id="plans"
+          className="studio-product-plans"
           center
           eyebrow={data.plans.eyebrow}
           title={data.plans.title}

@@ -5,13 +5,14 @@
  *
  * Run with `npx tsx scripts/coverage.ts` (part of `npm run build`).
  */
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { routes } from '../src/app/routes';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const legacyRoot = resolve(projectRoot, '..');
+const legacyRoot = resolve(projectRoot, 'public');
+const seoBaselinePath = resolve(projectRoot, 'docs', 'seo-baseline.json');
 const distDir = resolve(projectRoot, 'dist');
 
 /** Legacy files that are not standalone pages (includes and backups). */
@@ -50,7 +51,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const legacyFiles = (await readdir(legacyRoot)).filter((file) => file.endsWith('.html')).sort();
+  const legacyFiles = Object.keys(JSON.parse(await readFile(seoBaselinePath, 'utf8'))).sort();
   const skipped: string[] = [];
   for (const file of legacyFiles) {
     if (routeOutputs.has(file)) continue;

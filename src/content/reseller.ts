@@ -73,7 +73,7 @@ const resellerSections: ProductSection[] = [
   {
     kind: 'split',
     data: performanceSection(
-      '/assets/img/split-reseller.webp',
+      '/assets/img/studio-reseller-art.svg',
       'Reseller hosting infrastructure by ZedgeHost',
     ),
   },
@@ -154,7 +154,7 @@ const resellerSections: ProductSection[] = [
         'Automated Weekly Backups',
       ],
       icon: 'shield',
-      image: { src: '/assets/img/split-security.webp', alt: 'Free SSL and reseller hosting security' },
+      image: { src: '/assets/img/studio-security-art.svg', alt: 'Free SSL and reseller hosting security' },
       reverse: true,
     },
   },
@@ -212,7 +212,7 @@ export const resellerHostingPage = resellerPage(seo.resellerHosting, {
   ],
   primaryCta: { label: 'Start Reselling', href: contactHref },
   secondaryCta: { label: 'Talk to an Expert', href: contactHref },
-  image: { src: '/assets/img/hero-reseller.webp', alt: 'Reseller hosting in Pakistan' },
+  image: { src: '/assets/img/studio-reseller-art.svg', alt: 'Reseller hosting in Pakistan' },
   transparentImage: true,
   variant: 'dark',
 });
@@ -234,7 +234,7 @@ export const windowsResellerPage = resellerPage(seo.windowsReseller, {
   ],
   primaryCta: { label: 'Start Reselling', href: contactHref },
   secondaryCta: { label: 'Talk to an Expert', href: contactHref },
-  image: { src: '/assets/img/hero-reseller.webp', alt: 'Windows reseller hosting in Pakistan' },
+  image: { src: '/assets/img/studio-reseller-art.svg', alt: 'Windows reseller hosting in Pakistan' },
   transparentImage: true,
   variant: 'dark',
 });

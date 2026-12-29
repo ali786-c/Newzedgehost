@@ -41,6 +41,7 @@ export function BlogPostPage({ post }: { post: BlogPostData }) {
             fetchPriority="high"
           />
 
+          <div className="studio-article-layout"><div className="studio-article-main">
           <div className="zh-article-answer">
             <p>
               <InlineText runs={post.answer} />
@@ -57,6 +58,11 @@ export function BlogPostPage({ post }: { post: BlogPostData }) {
           </div>
 
           {post.faq.length > 0 && <FaqBlock items={post.faq} />}
+          </div><aside className="studio-article-toc" aria-label="Table of contents">
+            <span className="studio-kicker">In this guide</span>
+            <nav>{post.blocks.map((block,index)=>block.kind==='heading' && block.level===2 ? <a key={index} href={`#section-${index}`}>{block.text}</a> : null)}</nav>
+            <a className="studio-textlink" href="index.html#plans">Explore hosting</a>
+          </aside></div>
 
           <a className="zh-article-page__back" href="blog.html">
             ← Back to the blog

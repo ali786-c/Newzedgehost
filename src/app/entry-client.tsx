@@ -8,6 +8,8 @@ import '../styles/sections.css';
 import '../styles/article.css';
 import '../styles/auth.css';
 import '../styles/motion.css';
+import '../styles/premium.css';
+import '../styles/studio.css';
 import { initMotion } from '../lib/motion';
 import { CurrencyProvider } from './currency';
 import { getRoute } from './routes';

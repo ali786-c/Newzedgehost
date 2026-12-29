@@ -30,7 +30,7 @@ export const blackFridayHero: HeroData = {
   ticks: ['Turbo NVMe SSD', 'Free SSL + cPanel', 'Free website migration', '24/7 support'],
   primaryCta: { label: 'Claim the Deal', href: '#plans' },
   secondaryCta: { label: 'See All Deals', href: '#deals' },
-  image: { src: '/assets/img/hero-home-v3.webp', alt: 'ZedgeHost Black Friday web hosting deals in Pakistan' },
+  image: { src: '/assets/img/studio-hero.webp', alt: 'ZedgeHost Black Friday web hosting deals in Pakistan' },
   transparentImage: true,
   variant: 'dark',
 };

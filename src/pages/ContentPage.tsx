@@ -19,7 +19,7 @@ export function ContentPage({ data }: { data: ContentPageData }) {
             </p>
           )}
 
-          <ArticleBody blocks={data.blocks} />
+          <div className="studio-article-layout"><div className="studio-article-main"><ArticleBody blocks={data.blocks} />
 
           {data.cta && (
             <div className="zh-article-cta" data-reveal>
@@ -39,7 +39,7 @@ export function ContentPage({ data }: { data: ContentPageData }) {
 
           {data.faq && data.faq.items.length > 0 && (
             <FaqBlock items={data.faq.items} title={data.faq.title} />
-          )}
+          )}</div><aside className="studio-article-toc" aria-label="Page contents"><span className="studio-kicker">On this page</span><nav>{data.blocks.map((block,index)=>block.kind==='heading'&&block.level===2?<a key={index} href={`#section-${index}`}>{block.text}</a>:null)}</nav></aside></div>
         </Container>
       </article>
     </Layout>

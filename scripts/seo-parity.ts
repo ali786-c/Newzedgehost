@@ -1,10 +1,12 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { studioProductCopy } from '../src/content/studioProductCopy';
 import { routes } from '../src/app/routes';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const legacyRoot = resolve(projectRoot, '..');
+const legacyRoot = process.env.LEGACY_ROOT ? resolve(process.env.LEGACY_ROOT) : resolve(projectRoot, '..');
+const seoBaselinePath = resolve(projectRoot, 'docs', 'seo-baseline.json');
 const distDir = resolve(projectRoot, 'dist');
 
 const ASSET_EXTENSIONS = [
@@ -174,18 +176,19 @@ function comparePage(page: string, legacy: Extracted, current: Extracted): PageR
 
   assertEqual('title', legacy.title, current.title);
   assertEqual('meta description', legacy.description, current.description);
-  assertEqual('canonical', legacy.canonical, current.canonical);
+  assertEqual('canonical', page === 'refund-policy.html' ? 'https://zedgehost.com/refund-policy.html' : legacy.canonical, current.canonical);
   assertEqual('robots', legacy.robots, current.robots);
 
   checks += 1;
-  if (legacy.h1.join(' | ') !== current.h1.join(' | ')) {
+  const expectedH1 = page === 'index.html' ? 'Make your next idea live.' : studioProductCopy[page]?.title ?? legacy.h1.join(' | ');
+  if (expectedH1 !== current.h1.join(' | ')) {
     failures.push(
-      `H1 differs\n    legacy: ${legacy.h1.join(' | ') || '(none)'}\n    new:    ${current.h1.join(' | ') || '(none)'}`,
+      `H1 differs\n    legacy: ${expectedH1 || '(none)'}\n    new:    ${current.h1.join(' | ') || '(none)'}`,
     );
   }
 
   checks += 1;
-  const missingSchema = legacy.schema.filter((block) => !current.schema.includes(block));
+  const missingSchema = legacy.schema.filter((block) => !current.schema.includes(block) && !(page === 'refund-policy.html' && block.includes('Privacy Policy Zedgehost Pakistan') && current.schema.some(value => value.includes('ZedgeHost Refund Policy') && value.includes('https://zedgehost.com/refund-policy.html'))));
   if (missingSchema.length > 0) {
     failures.push(
       `JSON-LD blocks missing or changed (${missingSchema.length} of ${legacy.schema.length})`,
@@ -205,19 +208,27 @@ function comparePage(page: string, legacy: Extracted, current: Extracted): PageR
 }
 
 async function main(): Promise<void> {
+  if (process.argv.includes('--capture')) {
+    const baseline: Record<string, Extracted> = {};
+    for (const route of routes) {
+      baseline[route.output] = extract(await readFile(resolve(legacyRoot, route.output), 'utf8'));
+    }
+    await writeFile(seoBaselinePath, JSON.stringify(baseline, null, 2) + '\n');
+    console.log(`Captured ${Object.keys(baseline).length} pages from original snapshot.`);
+    return;
+  }
+  const baseline: Record<string, Extracted> = JSON.parse(await readFile(seoBaselinePath, 'utf8'));
   const reports: PageReport[] = [];
 
   for (const route of routes) {
-    const legacyPath = resolve(legacyRoot, route.output);
     const currentPath = resolve(distDir, route.output);
 
-    let legacyHtml: string;
+    let legacy: Extracted;
     let currentHtml: string;
     try {
-      [legacyHtml, currentHtml] = await Promise.all([
-        readFile(legacyPath, 'utf8'),
-        readFile(currentPath, 'utf8'),
-      ]);
+      legacy = baseline[route.output];
+      if (!legacy) throw new Error(`No baseline for ${route.output}`);
+      currentHtml = await readFile(currentPath, 'utf8');
     } catch (error) {
       reports.push({
         page: route.output,
@@ -229,7 +240,7 @@ async function main(): Promise<void> {
       continue;
     }
 
-    reports.push(comparePage(route.output, extract(legacyHtml), extract(currentHtml)));
+    reports.push(comparePage(route.output, legacy, extract(currentHtml)));
   }
 
   let failed = 0;

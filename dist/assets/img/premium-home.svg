@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="45 35 810 530" role="img" aria-label="Domain, hosting and SSL connected in a clean ZedgeHost launch dashboard"><defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#dce8ff"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b95ff"/><stop offset="1" stop-color="#254bd8"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293e84"/><stop offset="1" stop-color="#121c40"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#6b94ff" stop-opacity=".34"/><stop offset="1" stop-color="#6b94ff" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-25%" y="-30%" width="160%" height="185%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#071331" flood-opacity=".36"/></filter>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#b0c6ff" stroke-opacity=".09"/></pattern>
+</defs><ellipse cx="475" cy="300" rx="408" ry="275" fill="url(#halo)"/><g fill="none" stroke="#a8beff" stroke-opacity=".30"><ellipse cx="456" cy="302" rx="416" ry="206" transform="rotate(-18 456 302)"/><ellipse cx="456" cy="302" rx="360" ry="180" transform="rotate(27 456 302)"/><circle cx="456" cy="302" r="250" stroke-dasharray="2 13"/></g><circle cx="770" cy="145" r="7" fill="#c9d8ff"/><circle cx="119" cy="430" r="5" fill="#8eaaff"/><circle cx="732" cy="474" r="4" fill="#a0bdff"/><g filter="url(#shadow)">
+<rect x="145" y="103" width="565" height="384" rx="32" fill="url(#panel)" stroke="#ffffff" stroke-width="2"/>
+<rect x="145" y="103" width="565" height="66" rx="32" fill="#fcfdff"/>
+<path d="M145 169h565" stroke="#d5dff5"/>
+<circle cx="178" cy="137" r="6" fill="#557de1"/><circle cx="198" cy="137" r="6" fill="#aac0ef"/><circle cx="218" cy="137" r="6" fill="#d5dff5"/>
+<text x="245" y="144" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#536389">YOUR ONLINE SPACE</text>
+<rect x="177" y="194" width="500" height="86" rx="17" fill="#fff" stroke="#d9e3fa"/>
+<rect x="194" y="211" width="53" height="53" rx="13" fill="#e7eeff"/><g transform="translate(203 220) scale(0.7291666666666666)" fill="none" stroke="#2349c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><path d="M9 24h30M12 15h24M12 33h24"/></g>
+<text x="264" y="232" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" fill="#15224c">Your domain</text><text x="264" y="255" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#65738e">A name for your next idea</text>
+<rect x="177" y="296" width="241" height="151" rx="19" fill="url(#blue)"/>
+<g transform="translate(197 314) scale(0.8125)" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="12" rx="3"/><rect x="7" y="26" width="34" height="12" rx="3"/><path d="M13 16h2M13 32h2M29 16h6M29 32h6"/></g>
+<text x="198" y="385" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#fff">Web hosting</text><text x="198" y="411" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#e9f0ff">Fast NVMe storage</text>
+<rect x="430" y="296" width="247" height="151" rx="19" fill="#fff" stroke="#d9e3fa"/>
+<rect x="449" y="313" width="47" height="47" rx="11" fill="#e8f1ff"/><g transform="translate(456 320) scale(0.6875)" fill="none" stroke="#2349c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 40 12v11c0 10-7 17-16 21C15 40 8 33 8 23V12Z"/><path d="m16 24 5 5 11-12"/></g>
+<text x="449" y="385" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="600" fill="#15224c">Secure by design</text><text x="449" y="411" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#65738e">Free SSL included</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="596" y="67" width="235" height="82" rx="20" fill="#18294f" stroke="#7496eb"/>
+<g transform="translate(611 85) scale(0.9375)" fill="none" stroke="#b8d2ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 32c-6 0-8 5-9 9 5-1 9-3 9-9ZM19 31l-4-4c3-13 12-20 25-20 0 13-7 22-20 25Z"/><circle cx="31" cy="16" r="4"/><path d="m15 27-7 1 2-8 11-6M19 32l1 8 8-2 6-11"/></g><text x="665" y="100" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#a9c4ff">START BUILDING</text><text x="665" y="124" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Make it yours</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="66" y="441" width="227" height="83" rx="20" fill="#f7faff" stroke="#fff"/>
+<g transform="translate(82 459) scale(0.8958333333333334)" fill="none" stroke="#2349c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="28" height="21" rx="5"/><path d="M16 20v-6a8 8 0 0 1 16 0v6M24 28v6"/></g><text x="135" y="474" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" fill="#15224c">Private &amp; secure</text><text x="135" y="498" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" fill="#65738e">Designed for your site</text>
+</g></svg>

@@ -12,7 +12,7 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
         switch (block.kind) {
           case 'heading': {
             const Heading = HEADING_TAGS[block.level];
-            return <Heading key={key}>{block.text}</Heading>;
+            return <Heading key={key} id={`section-${index}`}>{block.text}</Heading>;
           }
           case 'paragraph':
             return (

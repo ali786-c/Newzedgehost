@@ -19,7 +19,7 @@ const hero: HeroData = {
   priceFrom: 1499,
   priceSuffix: 'year',
   chips: [
-    { icon: 'gauge', label: '99.99% Uptime Guarantee' },
+    { icon: 'gauge', label: '99.9% Uptime Commitment' },
     { icon: 'lock', label: 'Free SSL Certificate' },
     { icon: 'globe', label: 'Unlimited Bandwidth' },
     { icon: 'sparkles', label: '1-Click App Installer' },
@@ -28,7 +28,7 @@ const hero: HeroData = {
   ],
   primaryCta: { label: 'Get Started Now', href: '#plans' },
   secondaryCta: { label: 'Talk to an Expert', href: contactHref },
-  image: { src: '/assets/img/hero-shared.webp', alt: 'ZedgeHost shared web hosting in Pakistan' },
+  image: { src: '/assets/img/studio-shared-art.svg', alt: 'ZedgeHost shared web hosting in Pakistan' },
   transparentImage: true,
   variant: 'dark',
 };
@@ -118,7 +118,7 @@ export const sharedHostingPage: ProductPageData = {
     {
       kind: 'split',
       data: performanceSection(
-        '/assets/img/split-infrastructure.webp',
+        '/assets/img/studio-infrastructure-art.svg',
         'Shared hosting infrastructure by ZedgeHost',
       ),
     },
@@ -133,7 +133,7 @@ export const sharedHostingPage: ProductPageData = {
     {
       kind: 'split',
       data: securitySection(
-        '/assets/img/split-security.webp',
+        '/assets/img/studio-security-art.svg',
         'Advanced security for shared hosting',
       ),
     },

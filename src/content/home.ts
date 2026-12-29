@@ -16,13 +16,13 @@ export const homeHero: HeroData = {
   eyebrow: 'Web Hosting in Pakistan',
   title: 'Best Web Hosting in Pakistan for Business, Startups & Blogs',
   subtitle:
-    'Launch your website with the best web hosting in Pakistan. Zedgehost offers cheap, fast NVMe SSD hosting with 99.9% uptime, free SSL, cPanel, and 24/7 local support.',
+    'Launch, manage and grow your website with fast NVMe storage, free SSL, cPanel and expert support, available around the clock.',
   priceFrom: 1499,
   priceRegular: 2999,
   ticks: ['Free SSL certificate', 'cPanel included', '24/7 local support'],
-  primaryCta: { label: 'Get Started', href: '#plans' },
-  secondaryCta: { label: 'View Hosting Plans', href: 'shared-hosting.html' },
-  image: { src: '/assets/img/hero-home-v3.webp', alt: 'ZedgeHost web hosting in Pakistan' },
+  primaryCta: { label: 'Explore plans', href: '#plans' },
+  secondaryCta: { label: 'Compare plans', href: 'shared-hosting.html' },
+  image: { src: '/assets/img/premium-home.svg', alt: 'ZedgeHost web hosting in Pakistan' },
   transparentImage: true,
   showDomainSearch: true,
   variant: 'dark',
@@ -101,7 +101,7 @@ export const homePlans: PlanSectionData = {
 
 export const speedSection = {
   eyebrow: 'Performance',
-  title: 'Blazing-Fast Loading Website, Speeds Worldwide.',
+  title: 'Hosting built for speed, wherever you grow.',
   subtitle:
     'Deliver a seamless browsing experience with ultra-fast page loading and performance optimized for every corner of the globe.',
   points: [
@@ -155,7 +155,7 @@ export const whyChoose: Feature[] = [
 ];
 
 export const stats = [
-  { value: '30', suffix: 'Day', label: 'Money-Back Guarantee' },
+  { value: '30', suffix: 'Day', label: 'Money-back on eligible plans' },
   { value: '24/7', suffix: '', label: 'Expert Support' },
   { value: '99.9', suffix: '%', label: 'Server Uptime' },
 ];

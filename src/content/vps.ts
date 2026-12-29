@@ -20,7 +20,7 @@ const hero: HeroData = {
   ],
   primaryCta: { label: 'Compare VPS Plans', href: '#plans' },
   secondaryCta: { label: 'Ask About VPS Plans', href: contactHref },
-  image: { src: '/assets/img/hero-vps.webp', alt: 'Linux VPS servers by ZedgeHost' },
+  image: { src: '/assets/img/studio-vps-art.svg', alt: 'Linux VPS servers by ZedgeHost' },
   transparentImage: true,
   variant: 'dark',
 };
@@ -99,7 +99,7 @@ export const linuxVpsPage: ProductPageData = {
           'Compare storage capacity and type',
         ],
         image: {
-          src: '/assets/img/split-vps.webp',
+          src: '/assets/img/studio-vps-art.svg',
           alt: 'Linux VPS resources and infrastructure',
         },
         tone: 'mint',

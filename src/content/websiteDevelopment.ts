@@ -17,7 +17,7 @@ const hero: HeroData = {
   ],
   primaryCta: { label: 'View Packages', href: '#plans' },
   secondaryCta: { label: 'Chat on WhatsApp', href: site.whatsapp },
-  image: { src: '/assets/img/hero-builder.webp', alt: 'Website development services in Pakistan' },
+  image: { src: '/assets/img/studio-builder-art.svg', alt: 'Website development services in Pakistan' },
   variant: 'dark',
 };
 

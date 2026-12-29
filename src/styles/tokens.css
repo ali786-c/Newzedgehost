@@ -1,0 +1,60 @@
+:root {
+  --zh-blue: #0033c6;
+  --zh-blue-dark: #002694;
+  --zh-blue-light: #4d7cfe;
+  --zh-navy: #08143b;
+  --zh-navy-soft: #0f2050;
+  --zh-sky: #eaf0ff;
+  --zh-sky-strong: #d8e4ff;
+  --zh-purple: #644dc5;
+  --zh-ink: #0f172a;
+  --zh-muted: #5b6b7c;
+  --zh-bg: #f7f9fc;
+  --zh-surface: #ffffff;
+  --zh-border: #e3e8f0;
+
+  --zh-radius-sm: 12px;
+  --zh-radius: 16px;
+  --zh-radius-lg: 24px;
+  --zh-radius-pill: 999px;
+
+  --zh-shadow-sm: 0 2px 8px rgba(8, 20, 59, 0.06);
+  --zh-shadow-md: 0 16px 40px rgba(8, 20, 59, 0.1);
+
+  --zh-container: 1240px;
+  --zh-gutter: clamp(16px, 4vw, 32px);
+  --zh-header-h: 74px;
+
+  --zh-space-1: 4px;
+  --zh-space-2: 8px;
+  --zh-space-3: 12px;
+  --zh-space-4: 16px;
+  --zh-space-5: 24px;
+  --zh-space-6: 32px;
+  --zh-space-7: 48px;
+  --zh-space-8: 64px;
+  --zh-space-9: 96px;
+
+  --zh-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --zh-fs-xs: 0.75rem;
+  --zh-fs-sm: 0.875rem;
+  --zh-fs-base: 1rem;
+  --zh-fs-lg: 1.125rem;
+  --zh-fs-xl: clamp(1.25rem, 1.6vw, 1.5rem);
+  --zh-fs-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --zh-fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --zh-fs-display: clamp(2.25rem, 4.6vw, 3.5rem);
+
+  /* Motion: one easing family, short durations. Nothing bouncy. */
+  --zh-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --zh-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --zh-dur-1: 160ms;
+  --zh-dur-2: 240ms;
+  --zh-dur-3: 400ms;
+  --zh-reveal-dur: 620ms;
+  --zh-reveal-shift: 18px;
+
+  --zh-transition: var(--zh-dur-2) var(--zh-ease-soft);
+  --zh-transition-slow: var(--zh-dur-3) var(--zh-ease-soft);
+}

@@ -289,3 +289,79 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#171b2
  @keyframes studio-bento-orbit{from{transform:rotate(-25deg) translateY(0)}to{transform:rotate(-19deg) translateY(-10px)}}
  @keyframes studio-bubble-hover{from{translate:0 0}to{translate:0 -8px}}
 }
+
+/* Studio / Midnight — a high-contrast accent palette, not a blanket dark mode.
+   Product information, comparison tables and long-form reading stay on white. */
+:root{
+ --studio-night:#0c1428;
+ --studio-night-2:#172447;
+ --studio-night-line:#344260;
+ --studio-night-text:#e7edff;
+ --studio-night-muted:#bbc8e4;
+ --studio-night-accent:#a2b7ff;
+ --studio-night-fill:radial-gradient(ellipse at 86% 22%,#23396c 0%,transparent 55%),linear-gradient(130deg,#0c1428,#14213b);
+}
+.zh-topbar{background:var(--studio-night);border-color:#24324e;color:var(--studio-night-text)}
+.zh-topbar__offer,.zh-announcement{color:var(--studio-night-text)}
+.zh-announcement strong{color:#a9bdff}.zh-announcement__price{color:#fff}
+.zh-currency{background:#263552}.zh-currency button{color:#d3def8}
+.zh-currency button[aria-pressed=true]{color:#182847;background:#f7f9ff}
+
+/* The dark first impression repeats on product and informational pages. */
+.studio-hero,.studio-product-hero,.studio-about,
+.zh-hero:not(.zh-hero--blackfriday),.zh-hero:not(.zh-hero--blackfriday).zh-hero--dark,
+.zh-page-hero,.zh-blog-hero{
+ background:var(--studio-night-fill);color:var(--studio-night-text);border-color:var(--studio-night-line)
+}
+.studio-hero h1,.studio-product-hero h1,.studio-about h1,.studio-about h2,
+.zh-hero:not(.zh-hero--blackfriday) h1,.zh-page-hero h1,.zh-blog-hero h1{color:#f9faff}
+.studio-hero h1 span{color:#9db3ff}
+.studio-hero .studio-kicker,.studio-product-hero .studio-kicker,.studio-about .studio-kicker,
+.zh-hero:not(.zh-hero--blackfriday) .zh-eyebrow{color:var(--studio-night-accent)}
+.studio-hero__copy>p:not(.studio-hero__price),.studio-hero__price,
+.studio-product-hero__intro,.studio-product-hero__price,.studio-product-hero__price s,
+.studio-product-hero__form p,.studio-about__grid p,.zh-page-hero p,.zh-blog-hero p,
+.zh-hero:not(.zh-hero--blackfriday) .zh-hero__sub,
+.zh-hero:not(.zh-hero--blackfriday) .zh-hero__price,
+.zh-hero:not(.zh-hero--blackfriday) .zh-hero__ticks{color:var(--studio-night-muted)}
+.studio-hero__price strong,.studio-product-hero__price strong,.zh-hero:not(.zh-hero--blackfriday) .zh-hero__price strong{color:#fff}
+.studio-hero .studio-textlink,.studio-product-hero .studio-textlink,.studio-crumb a{color:#c2d0ff}
+.studio-hero .studio-textlink:hover,.studio-product-hero .studio-textlink:hover,.studio-crumb a:hover{color:#fff}
+.studio-hero__visual,.studio-product-hero__art,.studio-about__grid img{border:1px solid #536b9e;box-shadow:0 18px 54px #040a1c55}
+.studio-product-hero__art{background:#121f3a}
+.studio-hero__caption{background:#111d38e8;color:#f0f4ff;border:1px solid #6c83ba}
+.studio-status-dot{background:#a8bcff}
+.studio-proof{border-color:var(--studio-night-line)}
+.studio-proof>div,.studio-product-hero__facts svg{color:#9fb7ff}
+.studio-proof span,.studio-crumb{color:var(--studio-night-muted)}
+.studio-proof strong{color:#fff}
+.studio-product-hero__facts{border-color:var(--studio-night-line);color:#dde6fb}
+.zh-hero:not(.zh-hero--blackfriday) .zh-hero__actions .zh-btn--on-dark{color:#dce5ff;border-color:#8198db}
+.zh-hero:not(.zh-hero--blackfriday) .zh-hero__actions .zh-btn--on-dark:hover{background:#263a65;color:#fff}
+
+/* Intentional dark accents within the light shopping journey. */
+.studio-bento__vps{background:var(--studio-night-fill);border-color:#35466b;color:#f9faff}
+.studio-bento__vps h3{color:#f9faff}
+.studio-bento__vps p{color:var(--studio-night-muted)}
+.studio-bento__vps .studio-kicker,.studio-bento__vps .studio-textlink{color:#a9bdff}
+.studio-vps-mark{background:#263b68;border-color:#486095;color:#9fb6ff}
+.zh-plan--popular{background:var(--studio-night-fill);color:var(--studio-night-text);border-color:#465fa5;box-shadow:0 12px 28px #14234524}
+.zh-plan--popular h3,.zh-plan--popular .zh-plan__price,.zh-plan--popular .zh-plan__specs strong,.zh-plan--popular .zh-plan__specs li{color:#f2f5ff}
+.zh-plan--popular .zh-plan__head p,.zh-plan--popular .zh-plan__note,.zh-plan--popular .zh-plan__current span,.zh-plan--popular .zh-plan__was,.zh-plan--popular .zh-plan__price .zh-plan__prefix{color:var(--studio-night-muted)}
+.zh-plan--popular .zh-plan__specs svg{color:#a2b7ff}
+.zh-plan--popular .zh-plan__specs li.zh-plan__spec--excluded{opacity:.82}
+.zh-plan--popular .zh-plan__specs li.zh-plan__spec--excluded strong,.zh-plan--popular .zh-plan__specs li.zh-plan__spec--excluded svg{color:#aeb9d3}
+.zh-plan--popular .zh-plan__specs li.zh-plan__spec--highlight{background:#283c6b;color:#e5ecff}
+.zh-plan--popular .zh-plan__specs li.zh-plan__spec--highlight strong,.zh-plan--popular .zh-plan__specs li.zh-plan__spec--highlight svg{color:#dbe6ff}
+.zh-plan--popular .zh-plan__more,.zh-plan--popular .zh-plan__specs{border-color:#405276}
+.zh-plan--popular .zh-plan__more summary,.zh-plan--popular .zh-plan__more ul{color:#c1d0ff}
+.zh-plan--popular .zh-badge--light{background:#dbe5ff;color:#1c3074}
+.zh-plan--popular .zh-plan__cta .zh-btn{background:#dbe5ff;border-color:#dbe5ff;color:#192c65}
+.zh-plan--popular .zh-plan__cta .zh-btn:hover{background:#fff;color:#122353}
+.studio-editorial__feature,.studio-editorial__feature:hover,.studio-auth-visual,.studio-article-toc{background:var(--studio-night-fill);color:var(--studio-night-text);border-color:var(--studio-night-line)}
+.studio-editorial__feature h2,.studio-auth-visual h2{color:#f9faff}
+.studio-editorial__feature p,.studio-article-toc nav a{color:var(--studio-night-muted)}
+.studio-editorial__feature .studio-kicker,.studio-editorial__feature .studio-textlink,.studio-auth-visual .studio-kicker,.studio-article-toc .studio-kicker{color:var(--studio-night-accent)}
+.studio-article-toc nav a{border-color:var(--studio-night-line)}
+.studio-article-toc nav a:hover{color:#fff}
+.studio-help__panel,.zh-footer{background:var(--studio-night)}
